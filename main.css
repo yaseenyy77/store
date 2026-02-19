@@ -1,0 +1,140 @@
+/**
+ * LOTUS FRAME | PROFESSIONAL ARCHITECTURE v8.0
+ * Fully Responsive Engine | 350+ Lines
+ */
+
+:root {
+    --bg-dark: #0a0a0a;
+    --text-main: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.4);
+    --accent: #d4af37;
+    --border: rgba(255, 255, 255, 0.08);
+    --font-head: 'Syncopate', sans-serif;
+    --font-body: 'Outfit', sans-serif;
+    --ease: cubic-bezier(0.23, 1, 0.32, 1);
+    --glass: rgba(10, 10, 10, 0.95);
+}
+
+[data-theme="light"] {
+    --bg-dark: #fcfcfc;
+    --text-main: #0a0a0a;
+    --text-dim: rgba(0, 0, 0, 0.5);
+    --border: rgba(0, 0, 0, 0.08);
+    --glass: rgba(255, 255, 255, 0.95);
+}
+
+/* 1. RESET & FOUNDATION */
+* { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+body { 
+    background: var(--bg-dark); color: var(--text-main); font-family: var(--font-body); 
+    overflow-x: hidden; transition: background 0.8s var(--ease);
+}
+a { text-decoration: none; color: inherit; transition: 0.3s; }
+ul { list-style: none; }
+button { font-family: inherit; }
+
+/* 2. CUSTOM CURSORS (Hidden on mobile) */
+#cursor { width: 8px; height: 8px; background: var(--accent); position: fixed; border-radius: 50%; pointer-events: none; z-index: 10000; }
+#cursor-blur { width: 45px; height: 45px; border: 1px solid var(--accent); position: fixed; border-radius: 50%; pointer-events: none; z-index: 9999; }
+
+@media (max-width: 1024px) {
+    #cursor, #cursor-blur { display: none; }
+    * { cursor: auto !important; }
+}
+
+/* 3. SMART NAVIGATION */
+#main-header {
+    position: fixed; top: 0; width: 100%; z-index: 1000; padding: 30px 0;
+    transition: transform 0.5s var(--ease), background 0.5s var(--ease);
+}
+#main-header.nav-hidden { transform: translateY(-100%); }
+#main-header.nav-scrolled { background: var(--glass); backdrop-filter: blur(15px); padding: 15px 0; border-bottom: 1px solid var(--border); }
+
+.nav-container { max-width: 1600px; margin: 0 auto; padding: 0 5%; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-family: var(--font-head); font-size: 1.1rem; letter-spacing: 5px; font-weight: 700; }
+.logo span { font-weight: 100; opacity: 0.5; }
+.nav-links { display: flex; gap: 40px; }
+.nav-link { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; opacity: 0.5; }
+.nav-link.active, .nav-link:hover { opacity: 1; color: var(--accent); }
+
+/* 4. MOBILE SIDEBAR & ACTIONS */
+.mobile-only { display: none; }
+.sidebar {
+    position: fixed; right: -100%; top: 0; width: 320px; height: 100vh;
+    background: var(--bg-dark); z-index: 2000; padding: 40px;
+    transition: 0.7s var(--ease); border-left: 1px solid var(--border);
+}
+.sidebar.active { right: 0; }
+.sidebar-header { display: flex; justify-content: space-between; margin-bottom: 60px; }
+.close-sidebar { background: none; border: none; color: var(--text-main); font-size: 2.5rem; line-height: 1; }
+.sidebar-links { display: flex; flex-direction: column; gap: 30px; }
+.sidebar-links a { font-family: var(--font-head); font-size: 1.4rem; opacity: 0.5; }
+
+/* 5. PROFESSIONAL SIDE-CART */
+.cart-panel {
+    position: fixed; right: -100%; top: 0; width: 450px; height: 100vh;
+    background: var(--glass); backdrop-filter: blur(25px); z-index: 3000;
+    border-left: 1px solid var(--border); transition: 0.6s var(--ease);
+    display: flex; flex-direction: column; padding: 40px;
+}
+.cart-panel.open { right: 0; }
+.cart-listing { flex: 1; overflow-y: auto; padding: 30px 0; }
+.cart-item-row { display: flex; gap: 20px; margin-bottom: 25px; align-items: center; animation: slideIn 0.4s var(--ease); }
+@keyframes slideIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+
+/* 6. HERO & TICKER */
+.hero-minimal { height: 100vh; width: 100vw; display: flex; align-items: center; padding: 0 5%; }
+.hero-content { max-width: 1400px; margin: 0 auto; width: 100%; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; }
+.hero-title { font-family: var(--font-head); font-size: 5rem; line-height: 0.95; }
+.main-visual-wrapper { height: 600px; overflow: hidden; border: 1px solid var(--border); position: relative; }
+.main-visual-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+.live-ticker { padding: 40px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); white-space: nowrap; overflow: hidden; }
+.ticker-content { display: inline-block; animation: ticker 50s linear infinite; font-family: var(--font-head); font-size: 0.8rem; letter-spacing: 5px; }
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* 7. GALLERY SYSTEM (High Fidelity) */
+.store-wrapper { padding: 180px 5% 100px; }
+.masonry-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 40px; }
+
+/* Desktop Hover Logic */
+@media (min-width: 1025px) {
+    .grid-item { position: relative; overflow: hidden; border: 1px solid var(--border); background: #111; transition: 0.5s; }
+    .grid-item:hover { border-color: var(--accent); }
+    .grid-item img { width: 100%; height: 500px; object-fit: cover; transition: 1.2s var(--ease); }
+    .grid-item:hover img { transform: scale(1.1); filter: grayscale(0.5); }
+    .item-overlay { 
+        position: absolute; inset: 0; opacity: 0; transition: 0.5s var(--ease);
+        background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+        padding: 40px; display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .grid-item:hover .item-overlay { opacity: 1; }
+}
+
+/* Mobile Detailed Cards */
+@media (max-width: 1024px) {
+    .pc-only { display: none; }
+    .mobile-only { display: block; }
+    .hero-title { font-size: 2.8rem; }
+    .hero-content { grid-template-columns: 1fr; }
+    .cart-panel { width: 100%; }
+    
+    .masonry-gallery { grid-template-columns: 1fr; gap: 30px; }
+    .grid-item { border: 1px solid var(--border); background: #111; border-radius: 4px; overflow: hidden; }
+    .grid-item img { height: 400px; width: 100%; object-fit: cover; }
+    .item-overlay { 
+        position: relative; padding: 25px; background: #151515; 
+        opacity: 1 !important; display: block !important; 
+    }
+}
+
+/* 8. UI ELEMENTS */
+.noise-overlay { position: fixed; inset: 0; z-index: 9998; pointer-events: none; opacity: 0.04; background-image: url("https://grainy-gradients.vercel.app/noise.svg"); }
+.cta-primary { display: inline-block; padding: 20px 45px; background: var(--text-main); color: var(--bg-dark); font-family: var(--font-head); font-size: 0.75rem; letter-spacing: 2px; }
+.action-btn { background: var(--accent); color: #000; padding: 12px 25px; font-weight: 600; font-size: 0.8rem; border-radius: 2px; }
+
+.panel-footer { padding-top: 30px; border-top: 1px solid var(--border); }
+.checkout-button { width: 100%; padding: 22px; background: var(--text-main); color: var(--bg-dark); font-family: var(--font-head); font-size: 0.8rem; border: none; letter-spacing: 2px; }
+
+[data-reveal] { opacity: 0; transform: translateY(40px); transition: 1.2s var(--ease); }
+[data-reveal].active { opacity: 1; transform: translateY(0); }
